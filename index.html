@@ -59,7 +59,7 @@
   <div class="question">11. What is one thing you never told me but feel deeply about me? <br><textarea id="q11"></textarea></div>
   
   <button onclick="showHeart()">Submit ❤️</button>
-  <div id="errorMsg" class="hidden">Oops! Q1 or Q2 is incorrect. Try again ❤️</div>
+  <div id="errorMsg" class="hidden">Oops! Q1, Q2, or Q8 is incorrect. Try again ❤️</div>
 </div>
 
 <div id="heartDiv" class="hidden">
@@ -84,11 +84,13 @@
 function showHeart() {
   const correctQ1 = "2022.05.09";
   const correctQ2 = "2023.06.21";
-  
+  const correctQ8 = "Samanala Wewa Purawannata";
+
   const userQ1 = document.getElementById('q1').value.trim();
   const userQ2 = document.getElementById('q2').value.trim();
-  
-  if(userQ1 === correctQ1 && userQ2 === correctQ2){
+  const userQ8 = document.getElementById('q8').value.trim();
+
+  if(userQ1 === correctQ1 && userQ2 === correctQ2 && userQ8 === correctQ8){
     // Populate answers
     for(let i=1; i<=11; i++){
       let val = document.getElementById('q'+i).value || "(No answer)";
@@ -97,6 +99,7 @@ function showHeart() {
     // Show heart message
     document.getElementById('formDiv').classList.add('hidden');
     document.getElementById('heartDiv').classList.remove('hidden');
+    document.getElementById('errorMsg').classList.add('hidden'); // hide error if shown
   } else {
     // Show error message
     document.getElementById('errorMsg').classList.remove('hidden');
